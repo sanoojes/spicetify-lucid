@@ -1,0 +1,100 @@
+.lucid-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 56px;
+  height: 32px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+
+  &.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.lucid-toggle-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+
+  &:focus-visible + .lucid-toggle-track {
+    outline: 2px solid var(--clr-primary);
+    outline-offset: 2px;
+  }
+}
+
+.lucid-toggle-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  border: var(--default-border);
+  background-color: rgba(var(--clr-on-primary-container-rgb), 0.1);
+  transition:
+    background-color 225ms ease-in-out,
+    border-color 225ms ease-in-out;
+}
+
+.lucid-toggle-thumb {
+  display: block;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: var(--clr-on-surface-variant);
+  transform: translateX(0) scale(0.8);
+  transform-origin: center center;
+  transition:
+    transform 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    background-color 225ms ease-in-out;
+}
+
+.lucid-toggle:not(.is-disabled):hover {
+  .lucid-toggle-track {
+    border: var(--hover-border);
+    background-color: var(--clr-surface-4);
+  }
+
+  .lucid-toggle-thumb {
+    background-color: var(--clr-on-surface);
+  }
+}
+
+.lucid-toggle:not(.is-disabled):active .lucid-toggle-thumb {
+  transform: translateX(0) scale(0.95);
+}
+
+.lucid-toggle.is-checked {
+  .lucid-toggle-track {
+    background-color: var(--clr-on-primary-container);
+  }
+
+  .lucid-toggle-thumb {
+    background-color: var(--clr-primary-container);
+    transform: translateX(24px) scale(1);
+  }
+
+  &:not(.is-disabled):hover {
+    .lucid-toggle-track {
+      background-color: var(--clr-primary);
+    }
+
+    .lucid-toggle-thumb {
+      background-color: var(--clr-on-primary);
+    }
+  }
+
+  &:not(.is-disabled):active .lucid-toggle-thumb {
+    transform: translateX(24px) scale(0.95);
+  }
+}

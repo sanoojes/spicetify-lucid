@@ -1,0 +1,89 @@
+/* ========== Lucid Carousel ========== */
+.lucid-carousel {
+  position: relative;
+  margin-bottom: 8px;
+
+  button.lucid-button.hide {
+    pointer-events: none;
+    opacity: 0;
+    display: flex !important;
+  }
+
+  .lucid-button.icon-no-border {
+    height: 32px;
+    width: 32px;
+    pointer-events: all;
+    opacity: 1;
+  }
+}
+
+.lucid-carousel-track-wrapper {
+  min-height: 2.25rem;
+  overflow: hidden;
+  position: relative;
+  height: fit-content;
+
+  -webkit-mask-image: var(--lucid-carousel-mask);
+  mask-image: var(--lucid-carousel-mask);
+  transition: mask-image 0.3s ease;
+
+  &::before,
+  &::after {
+    background: none;
+  }
+
+  /* Right edge fades out (scrolled to start) */
+  &.fade-end {
+    --lucid-carousel-mask: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.8) 85%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  /* Left edge fades out (scrolled to end) */
+  &.fade-start {
+    --lucid-carousel-mask: linear-gradient(
+      to left,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.8) 85%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  /* Both edges fade out (scrolled to middle) */
+  &.fade-center {
+    --lucid-carousel-mask: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.8) 8%,
+      rgba(0, 0, 0, 1) 15%,
+      rgba(0, 0, 0, 1) 85%,
+      rgba(0, 0, 0, 0.8) 92%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+.lucid-carousel-track {
+  display: flex;
+  align-items: center;
+  overflow-x: scroll;
+  scrollbar-width: none;
+  white-space: nowrap;
+  width: 100%;
+  gap: 4px;
+  overscroll-behavior-x: contain;
+  will-change: transform;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.lucid-carousel-nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}

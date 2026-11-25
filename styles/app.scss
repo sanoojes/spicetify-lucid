@@ -1,8 +1,8 @@
-@use "extension.css";
-@use "colors.css";
-@use "keyframes.css";
-@use "player.css";
-@use "icons.css";
+@use "extension.scss";
+@use "colors.scss";
+@use "keyframes.scss";
+@use "player.scss";
+@use "icons.scss";
 
 :root {
   --header-filters: blur(32px) saturate(1.5) brightness(0.7);
@@ -417,11 +417,12 @@
   --carousel-shelf-min-items: 6;
 }
 
+.h1AjDPMDbQn9UTUl6owY,
 .main-home-homeHeader {
   height: 40vh;
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
 }
-
+.hide-home-header .h1AjDPMDbQn9UTUl6owY,
 .hide-home-header .main-home-homeHeader {
   display: none;
 }

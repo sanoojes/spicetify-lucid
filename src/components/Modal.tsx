@@ -23,23 +23,23 @@ const Modal: React.FC<ModalProps> = ({ isOpen, title, children, onClose }) => {
   if (!isOpen) return null;
 
   return ReactDOM.createPortal(
-    <div className="GenericModal__overlay" style={{ zIndex: 20 }} onClick={onClose}>
+    <div className="lucid-modal-overlay" style={{ zIndex: 20 }} onClick={onClose}>
       <div
-        className="GenericModal"
+        className="lucid-modal"
         role="dialog"
         aria-label={title}
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="main-embedWidgetGenerator-container">
-          <div className="main-trackCreditsModal-header">
-            <h1 className="main-type-alto">{title}</h1>
+        <div className="lucid-modal-container">
+          <div className="lucid-modal-header">
+            <h1 className="lucid-modal-title">{title}</h1>
             <div className="btn-wrapper">
               <UI.HeaderButtons closeModal={onClose} />
             </div>
           </div>
-          <div className="main-trackCreditsModal-mainSection">
-            <main className="main-trackCreditsModal-originalCredits">{children}</main>
+          <div className="lucid-modal-body">
+            <main className="lucid-modal-content">{children}</main>
           </div>
         </div>
       </div>

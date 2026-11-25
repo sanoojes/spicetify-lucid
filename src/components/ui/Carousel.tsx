@@ -63,22 +63,18 @@ const Carousel = ({
     onCategorySelect?.(categories[index], index);
   };
 
+  const fadeClass = !atStart && !atEnd ? "fade-center" : atStart ? "fade-end" : "fade-start";
+
   return (
-    <div className="search-searchCategory-wrapper carousel-wrapper">
-      <div
-        className={`search-searchCategory-contentArea a2NTH51fJWzWsds0OYv_ ${
-          !atStart && !atEnd ? "is-center" : ""
-        } ${atStart ? "at-start U8wi3gXSb248Imbxy4gc" : ""} ${
-          atEnd ? "at-end Yjx8QrpjqgjqQPj4KWCh" : ""
-        }`}
-      >
+    <div className="lucid-carousel">
+      <div className={`lucid-carousel-track-wrapper ${fadeClass}`}>
         <div
-          className="search-searchCategory-categoryGrid"
+          className="lucid-carousel-track"
           style={{ userSelect: "none", scrollBehavior: "auto", mask: "none" }}
           ref={scrollRef}
         >
           {categories.map((label, index) => (
-            <div key={label} className="search-searchCategory-categoryGridItem">
+            <div key={label} className="lucid-carousel-item">
               <UI.Button
                 variant={selectedIndex === index ? "primary" : "default"}
                 onClick={() => handleCategoryClick(index)}
@@ -89,7 +85,7 @@ const Carousel = ({
           ))}
         </div>
       </div>
-      <div className="search-searchCategory-carousel">
+      <div className="lucid-carousel-nav">
         <UI.Button
           variant="icon-no-border"
           className={`${atStart ? "hide" : "show"}`}

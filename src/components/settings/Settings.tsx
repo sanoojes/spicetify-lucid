@@ -34,10 +34,8 @@ const Settings: React.FC = () => {
 
   useEffect(() => {
     if (!isFloating) return;
-    const target = document.querySelector(".GenericModal") as HTMLElement | null;
-    const dragTarget = document.querySelector(
-      ".main-trackCreditsModal-header",
-    ) as HTMLElement | null;
+    const target = document.querySelector(".lucid-modal") as HTMLElement | null;
+    const dragTarget = document.querySelector(".lucid-modal-header") as HTMLElement | null;
     if (!target || !dragTarget) return;
 
     const cleanup = setFloating({
@@ -45,7 +43,7 @@ const Settings: React.FC = () => {
       dragTarget,
       defaultPosition: appStore.getState().settingModal.floatingPosition,
       addClassTarget: document.querySelectorAll(
-        ".GenericModal__overlay,.GenericModal,.main-embedWidgetGenerator-container",
+        ".lucid-modal-overlay,.lucid-modal,.lucid-modal-container",
       ),
       onDragEnd: (x, y) => appStore.getState().setSettingModalPosition(x, y),
     });

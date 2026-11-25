@@ -39,6 +39,9 @@ export type InputProps =
 export type ToggleProps = {
   isChecked: boolean;
   onChange: (value: boolean) => void;
+  className?: string;
+  disabled?: boolean;
+  label?: string;
 };
 
 export type ButtonProps = {

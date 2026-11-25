@@ -1,4 +1,7 @@
-@import "ui/dropdown.css";
+@use "ui/dropdown.scss";
+@use "ui/toggle.scss";
+@use "ui/modal.scss";
+@use "ui/carousel.scss";
 
 :root {
   --rs-top-offset: var(--global-nav-height, 50px);
@@ -454,7 +457,7 @@ body {
 
     .main-entityHeader-image {
       filter: blur(var(--image-as-bg-blur, 0.5rem)) brightness(var(--image-as-bg-brightness, 0.8))
-        saturate(var(--image-as-bg-saturate, 0.8));
+        #{"saturate(var(--image-as-bg-saturate, 0.8))"};
       transform: scale(1.25);
       opacity: 0.75;
     }
@@ -673,8 +676,8 @@ body {
     border: var(--default-border);
     transition: var(--default-transition);
     background-color: rgba(var(--clr-surface-1-rgb), 0.5);
-    -webkit-backdrop-filter: blur(var(--page-blur, 12px)) saturate(var(--page-saturate, 1.5));
-    backdrop-filter: blur(var(--page-blur, 12px)) saturate(var(--page-saturate, 1.5));
+    -webkit-backdrop-filter: blur(var(--page-blur, 12px)) #{"saturate(var(--page-saturate, 1.5))"};
+    backdrop-filter: blur(var(--page-blur, 12px)) #{"saturate(var(--page-saturate, 1.5))"};
 
     &:hover {
       border: var(--hover-border);
