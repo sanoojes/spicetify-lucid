@@ -868,9 +868,9 @@ body.global-nav-floating .main-home-filterChipsSection {
   }
 }
 
-.MZyYJf3i00YTL4FP,
-.cZCuJDjrGA2QMXja_Sua,
-#Desktop_PanelContainer_Id .TTFxRrS2YiMVvf3ed8gm,
+.MZyYJf3i00YTL4FP:not(:has(.main-nowPlayingView-panel)),
+.cZCuJDjrGA2QMXja_Sua:not(:has(.main-nowPlayingView-panel)),
+#Desktop_PanelContainer_Id .TTFxRrS2YiMVvf3ed8gm:not(:has(.main-nowPlayingView-panel)),
 #Desktop_PanelContainer_Id .main-nowPlayingView-panel
 
 /* Content Wrapper */ {
